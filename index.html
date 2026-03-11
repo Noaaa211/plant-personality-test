@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物人格测试 - 发现你内心的植物灵魂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #7c9a6d;
+    --light-green: #a8c9a0;
+    --pale-green: #d4e6cf;
+    --cream: #f8f5f0;
+    --warm-white: #fefdfb;
+    --soft-pink: #e8d4d4;
+    --light-brown: #b8a090;
+    --text-dark: #3d3d3d;
+    --text-medium: #5a5a5a;
+    --text-light: #8a8a8a;
+    --shadow: rgba(124, 154, 109, 0.15);
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 50%, var(--pale-green) 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* 页面切换 */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ============ 首页样式 ============ */
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 40px);
+    text-align: center;
+}
+
+.title-area {
+    margin-bottom: 40px;
+}
+
+.plant-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.main-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-medium);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+}
+
+.intro-text {
+    margin-bottom: 40px;
+}
+
+.intro-text p {
+    color: var(--text-medium);
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.plant-preview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    max-width: 600px;
+}
+
+.preview-item {
+    background: var(--warm-white);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    box-shadow: 0 2px 10px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.preview-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px var(--shadow);
+}
+
+.start-btn {
+    background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 20px var(--shadow);
+    transition: all 0.3s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(124, 154, 109, 0.3);
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+.test-info {
+    margin-top: 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* 飘落的叶子装饰 */
+.floating-leaves {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.leaf {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--light-green);
+    border-radius: 0 50% 50% 50%;
+    opacity: 0.3;
+    animation: fall linear infinite;
+}
+
+.leaf-1 { left: 10%; animation-duration: 15s; animation-delay: 0s; }
+.leaf-2 { left: 30%; animation-duration: 18s; animation-delay: 3s; }
+.leaf-3 { left: 50%; animation-duration: 20s; animation-delay: 6s; }
+.leaf-4 { left: 70%; animation-duration: 16s; animation-delay: 2s; }
+.leaf-5 { left: 90%; animation-duration: 22s; animation-delay: 8s; }
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        transform: rotate(0deg) scale(1);
+    }
+    100% {
+        top: 110%;
+        transform: rotate(360deg) scale(0.8);
+    }
+}
+
+/* ============ 测试页面样式 ============ */
+.test-content {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 40px);
+    padding-top: 30px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--pale-green);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-green), var(--light-green));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.question-counter {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.question-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px var(--shadow);
+    margin-bottom: 30px;
+    flex: 1;
+}
+
+.question-type {
+    display: inline-block;
+    background: var(--pale-green);
+    color: var(--primary-green);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option {
+    background: var(--cream);
+    border: 2px solid transparent;
+    padding: 20px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: var(--text-medium);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.option:hover {
+    background: var(--pale-green);
+    border-color: var(--light-green);
+    transform: translateX(5px);
+}
+
+.option.selected {
+    background: var(--pale-green);
+    border-color: var(--primary-green);
+    color: var(--text-dark);
+}
+
+.option-marker {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--light-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--primary-green);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.option.selected .option-marker {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.option-text {
+    flex: 1;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.nav-btn {
+    background: var(--warm-white);
+    border: 2px solid var(--pale-green);
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-medium);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.nav-btn:hover:not(:disabled) {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.next-btn {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.next-btn:hover {
+    background: var(--light-green);
+    border-color: var(--light-green);
+}
+
+/* ============ 结果页面样式 ============ */
+.result-content {
+    padding: 40px 20px;
+}
+
+.result-card {
+    background: var(--warm-white);
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 0 15px 50px var(--shadow);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.result-plant-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.result-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.2rem;
+    color: var(--primary-green);
+    margin-bottom: 10px;
+}
+
+.result-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-medium);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.result-section {
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: var(--cream);
+    border-radius: 15px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    color: var(--primary-green);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.result-text {
+    color: var(--text-medium);
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+.result-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.action-btn {
+    padding: 15px 35px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+    color: white;
+    border: none;
+}
+
+.action-btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(124, 154, 109, 0.3);
+}
+
+.action-btn.secondary {
+    background: var(--warm-white);
+    color: var(--primary-green);
+    border: 2px solid var(--primary-green);
+}
+
+.action-btn.secondary:hover {
+    background: var(--pale-green);
+}
+
+/* 全部植物展示 */
+.all-plants {
+    margin-top: 40px;
+}
+
+.all-plants-title {
+    text-align: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    color: var(--primary-green);
+    margin-bottom: 30px;
+}
+
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.plant-card {
+    background: var(--warm-white);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.plant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.plant-card.active {
+    border: 2px solid var(--primary-green);
+}
+
+.plant-card-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.plant-card-name {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.plant-card-title {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* ============ 响应式设计 ============ */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .question-card {
+        padding: 25px;
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+    }
+
+    .result-card {
+        padding: 30px 20px;
+    }
+
+    .result-title {
+        font-size: 1.8rem;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+/* ============ 动画效果 ============ */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.option {
+    animation: slideIn 0.3s ease forwards;
+    opacity: 0;
+}
+
+.option:nth-child(1) { animation-delay: 0.1s; }
+.option:nth-child(2) { animation-delay: 0.2s; }
+.option:nth-child(3) { animation-delay: 0.3s; }
+.option:nth-child(4) { animation-delay: 0.4s; }
+
+/* 分享提示 */
+.share-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-dark);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    z-index: 1000;
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <section id="home" class="page active">
+        <div class="floating-leaves">
+            <div class="leaf leaf-1"></div>
+            <div class="leaf leaf-2"></div>
+            <div class="leaf leaf-3"></div>
+            <div class="leaf leaf-4"></div>
+            <div class="leaf leaf-5"></div>
+        </div>
+        <div class="container home-content">
+            <div class="title-area">
+                <div class="plant-icon">🌿</div>
+                <h1 class="main-title">植物人格测试</h1>
+                <p class="subtitle">发现你内心的植物灵魂</p>
+            </div>
+            <div class="intro-text">
+                <p>每个人心中都住着一株植物</p>
+                <p>它承载着你的性格、情感与灵魂</p>
+                <p>通过28道精心设计的场景题</p>
+                <p>让我们一起探索，你属于哪种植物人格</p>
+            </div>
+            <div class="plant-preview">
+                <div class="preview-item">🌻 向日葵</div>
+                <div class="preview-item">🌿 龟背竹</div>
+                <div class="preview-item">💜 薰衣草</div>
+                <div class="preview-item">🦜 天堂鸟</div>
+                <div class="preview-item">🔔 铃兰</div>
+                <div class="preview-item">💐 风信子</div>
+                <div class="preview-item">🍃 尤加利</div>
+                <div class="preview-item">🌼 雏菊</div>
+                <div class="preview-item">💜 紫藤</div>
+                <div class="preview-item">🌸 绣球</div>
+                <div class="preview-item">🪷 睡莲</div>
+                <div class="preview-item">🌵 仙人掌</div>
+            </div>
+            <button class="start-btn" onclick="startTest()">
+                <span class="btn-text">开始测试</span>
+                <span class="btn-icon">→</span>
+            </button>
+            <p class="test-info">约需5分钟 · 28道题目</p>
+        </div>
+    </section>
+
+    <!-- 测试页面 -->
+    <section id="test" class="page">
+        <div class="container test-content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-counter">
+                <span id="currentQ">1</span> / <span id="totalQ">28</span>
+            </div>
+            <div class="question-card" id="questionCard">
+                <div class="question-type" id="questionType">场景选择</div>
+                <h2 class="question-text" id="questionText"></h2>
+                <div class="options" id="options"></div>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn prev-btn" id="prevBtn" onclick="prevQuestion()" disabled>
+                    <span>←</span> 上一题
+                </button>
+                <button class="nav-btn next-btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">
+                    下一题 <span>→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结果页面 -->
+    <section id="result" class="page">
+        <div class="container result-content">
+            <div class="result-card">
+                <div class="result-plant-icon" id="resultIcon"></div>
+                <h1 class="result-title" id="resultTitle"></h1>
+                <p class="result-subtitle" id="resultSubtitle"></p>
+
+                <div class="result-section">
+                    <h3 class="section-title">✨ 性格特质</h3>
+                    <p class="result-text" id="resultTraits"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">📖 深度解读</h3>
+                    <p class="result-text" id="resultDescription"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">💪 你的优势</h3>
+                    <p class="result-text" id="resultStrengths"></p>
+                </div>
+
+                <div class="result-section">
+                    <h3 class="section-title">🌱 成长建议</h3>
+                    <p class="result-text" id="resultAdvice"></p>
+                </div>
+
+                <div class="result-actions">
+                    <button class="action-btn primary" onclick="restartTest()">
+                        重新测试
+                    </button>
+                    <button class="action-btn secondary" onclick="shareResult()">
+                        分享结果
+                    </button>
+                </div>
+            </div>
+
+            <div class="all-plants">
+                <h3 class="all-plants-title">🌱 全部植物人格</h3>
+                <div class="plants-grid" id="plantsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+// ========== 题目数据 ==========
+const questions = [
+    {
+        type: "场景选择",
+        text: "周末的午后，你最想在哪里度过？",
+        options: [
+            { text: "阳光明媚的户外草坪，和朋友野餐聊天", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "安静的书房，读一本想看很久的书", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "窗边的躺椅上，看着窗外的风景发呆", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "舒适的咖啡厅角落，独自享受下午茶", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "想象你走进一片森林，你会选择往哪个方向走？",
+        options: [
+            { text: "阳光透过树叶洒落的明亮小径", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "幽静深邃、绿意盎然的林间小路", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "通往开阔山顶的向上阶梯", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "沿着溪流蜿蜒的静谧小道", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "当遇到困难时，你更倾向于：",
+        options: [
+            { text: "相信一切都会好起来，积极寻找解决办法", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "独自思考，靠自己的力量慢慢解决", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "寻求新的可能性，把困难当作转机", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "安静承受，相信时间会给出答案", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "如果可以选择一种天气，你会选择：",
+        options: [
+            { text: "万里无云的晴朗天气", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "细雨绵绵的温柔雨天", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "清新爽朗的微风天气", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "云层变幻的神秘阴天", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "在社交场合中，你通常：",
+        options: [
+            { text: "主动和人交谈，享受热闹的氛围", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "和几个熟悉的人待在角落聊天", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "观察周围，偶尔加入感兴趣的话题", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "找个安静的角落，安静地待着", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你更喜欢哪种类型的声音？",
+        options: [
+            { text: "欢快的音乐和朋友们的笑声", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "细雨声和翻书的沙沙声", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "风吹树叶的沙沙声和鸟鸣", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "流水声和夜晚的虫鸣", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "面对选择时，你更看重：",
+        options: [
+            { text: "哪个选择更让我开心快乐", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "哪个选择更稳妥可靠", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "哪个选择更自由有发展空间", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "哪个选择更符合内心的真实感受", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你最想拥有的是：",
+        options: [
+            { text: "一个充满阳光和植物的花园", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "一个安静舒适的私人空间", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "一个可以自由探索的广阔天地", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "一个可以回忆过去的时光角落", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "当朋友向你倾诉烦恼时，你会：",
+        options: [
+            { text: "用积极的话语鼓励和安慰他们", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "安静倾听，给予稳定的陪伴", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "提供新的视角和建议", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "用理解的眼神，默默支持", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你最喜欢一天中的哪个时段？",
+        options: [
+            { text: "早晨阳光初升的时候", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "深夜万籁俱寂的时候", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "黄昏天边有晚霞的时候", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "黎明前的宁静时刻", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "对于过去，你的态度是：",
+        options: [
+            { text: "很少回头看，更关注当下和未来", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "会怀念，但不会沉溺其中", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "过去是教训，让我更清醒地前行", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "珍视回忆，它们是生命的一部分", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "如果可以拥有一种超能力，你会选择：",
+        options: [
+            { text: "让所有人都感到快乐的能力", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "在任何环境下都能安然自若的能力", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由飞翔、探索世界的能力", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "看透人心、理解他人的能力", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "你觉得理想的生活节奏应该是：",
+        options: [
+            { text: "充实忙碌，每天都有新鲜事", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "平稳有序，一切尽在掌握", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由自在，随心意而动", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "从容安静，有思考的空间", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你更想去哪里旅行？",
+        options: [
+            { text: "阳光海滩，热闹的度假胜地", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "幽静的山间民宿，远离人群", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "充满未知的异国他乡", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "故地重游，回忆过往时光", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "在团队合作中，你通常是：",
+        options: [
+            { text: "活跃气氛，调动大家的积极性", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "稳定军心，默默做好自己的部分", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "提出创新想法，开拓新方向", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "观察局势，在关键时刻给予支持", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你更喜欢哪种颜色带给你的感觉？",
+        options: [
+            { text: "温暖明亮的黄色和橙色", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "沉稳宁静的绿色和蓝色", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由奔放的白色和天蓝", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "神秘深邃的紫色和银灰", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "对于爱情，你的态度是：",
+        options: [
+            { text: "热情主动，勇敢追求喜欢的人", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "耐心等待，相信缘分", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "保持独立，不依附于任何人", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "深藏于心，默默守护", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你觉得最能代表你的是：",
+        options: [
+            { text: "一片向日葵花田", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "一棵安静的参天大树", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "一只翱翔的飞鸟", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "一汪清澈的湖水", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "面对批评，你通常会：",
+        options: [
+            { text: "积极接受，努力改进", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "冷静分析，选择性接受", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "独立思考，坚持自己的判断", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "默默承受，反思自己", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你最想拥有的礼物是：",
+        options: [
+            { text: "朋友们真挚的笑容和祝福", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "一件实用且能长久使用的物品", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "一次说走就走的旅行机会", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "一本记录过往回忆的相册", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "你更喜欢哪种方式度过假期？",
+        options: [
+            { text: "和朋友们聚会，热闹开心", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "在家休息，安静放松", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "出门探索，发现新事物", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "独自待着，整理思绪", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你觉得最舒服的环境温度是：",
+        options: [
+            { text: "温暖如春，阳光和煦", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "凉爽宜人，空气清新", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "多变有趣，四季分明", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "清冷安静，适合思考", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "当需要做重要决定时，你更依赖：",
+        options: [
+            { text: "直觉和感受，相信内心", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "逻辑和分析，权衡利弊", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自己的判断，不轻易受影响", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "时间沉淀，等待答案浮现", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你更喜欢哪种空间感？",
+        options: [
+            { text: "开放明亮的公共空间", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "私密安静的个人空间", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "可以随时变换的流动空间", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "充满回忆的熟悉空间", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "你认为真正的强大是：",
+        options: [
+            { text: "能带给他人温暖和力量", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "在任何情况下都能保持平静", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "有勇气追求自己想要的", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "能理解并包容一切", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "如果能变成一种自然元素，你会选择：",
+        options: [
+            { text: "温暖的阳光", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "坚实的大地", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由的风", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "宁静的水", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "描述认同",
+        text: "你最珍视的是什么？",
+        options: [
+            { text: "和他人的连接与情感", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "内心的平静与稳定", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由和独立的人格", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "真实和纯粹的自我", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    },
+    {
+        type: "场景选择",
+        text: "你觉得生命的意义在于：",
+        options: [
+            { text: "创造快乐，传递温暖", scores: { sunflower: 3, hyacinth: 2, hydrangea: 1 } },
+            { text: "历练成长，成为更好的自己", scores: { monstera: 3, lavender: 2, eucalyptus: 1 } },
+            { text: "自由探索，体验不同的可能", scores: { birdOfParadise: 3, cactus: 2, wisteria: 1 } },
+            { text: "寻找真理，理解生命的本质", scores: { lilyOfValley: 3, daisy: 2, waterLily: 1 } }
+        ]
+    }
+];
+
+// ========== 植物人格数据 ==========
+const plants = {
+    sunflower: {
+        id: 'sunflower',
+        name: '向日葵',
+        title: '向阳而生者',
+        icon: '🌻',
+        traits: '乐观开朗 · 积极向上 · 温暖热情',
+        description: '你天生带着阳光般的能量，无论遇到什么困境都能找到光明的一面。真诚待人，像小太阳一样温暖周围的人。追求光明，永远向前看。你的存在本身就是一个温暖的拥抱，让身边的人感受到生命的热度与希望。',
+        strengths: '乐观积极、真诚热情、感染力强。你有一种天然的魅力，能让周围的人也变得开朗起来。在团队中，你是那个点亮气氛的人。',
+        advice: '学会接纳生命中的阴影，它们同样是成长的一部分。不必时刻保持阳光，偶尔允许自己有低落的时刻，这不会减弱你的光芒。'
+    },
+    monstera: {
+        id: 'monstera',
+        name: '龟背竹',
+        title: '沉稳守护者',
+        icon: '🌿',
+        traits: '稳重可靠 · 包容坚韧 · 内敛深沉',
+        description: '你像龟背竹一样不张扬却生命力顽强。外表平静，内心丰富。给人安全感，是朋友们的依靠。在安静中积蓄力量，默默守护着重要的人。你的存在像一堵坚实的墙，让人感到安心与踏实。',
+        strengths: '可靠稳重、内心强大、持之以恒。你的稳定性是团队的中流砥柱，朋友们知道无论发生什么，你都会在那里。',
+        advice: '适度敞开心扉，让亲近的人看到你柔软的一面。不必总是独自承担一切，信任你的人愿意分担你的重担。'
+    },
+    lavender: {
+        id: 'lavender',
+        name: '薰衣草',
+        title: '温柔守望者',
+        icon: '💜',
+        traits: '温柔细腻 · 浪漫理想 · 等待与坚持',
+        description: '你内心住着一个浪漫的灵魂，相信美好的事物值得等待。有着治愈他人的温柔力量，像薰衣草的香气一样让人安心。对爱情和理想有着执着的信念，愿意用一生的时间去守候那个值得的人。',
+        strengths: '善解人意、有治愈力、感情细腻。你能够感知他人的情绪，用最恰当的方式给予安慰和支持。',
+        advice: '在等待的同时也要主动创造属于自己的幸福。美好的事物有时需要我们主动伸手去抓住。'
+    },
+    birdOfParadise: {
+        id: 'birdOfParadise',
+        name: '天堂鸟',
+        title: '自由追寻者',
+        icon: '🦜',
+        traits: '自由洒脱 · 追求梦想 · 独立不羁',
+        description: '你灵魂深处有一只渴望飞翔的鸟，永远在追寻更广阔的天空。不甘于平庸的生活，向往自由和冒险。外表潇洒，内心却有着深深的思念与牵挂。你是一只飞鸟，但总有让你愿意停留的枝头。',
+        strengths: '独立勇敢、追求理想、不受束缚。你有打破常规的勇气，敢于追求别人不敢想的可能性。',
+        advice: '自由的天空也需要栖息的地方，找到你的归属感。真正的自由不是没有牵绊，而是有选择留下或离开的勇气。'
+    },
+    lilyOfValley: {
+        id: 'lilyOfValley',
+        name: '铃兰',
+        title: '纯真追梦人',
+        icon: '🔔',
+        traits: '纯真善良 · 内心纯净 · 相信美好',
+        description: '你像铃兰一样小巧却绽放着纯洁的光芒。相信世界是美好的，对生活怀有赤子之心。幸福对你来说很简单，一个小小的惊喜就能让你满足。你守护着内心那片纯净的土地，不让世俗的尘埃沾染。',
+        strengths: '善良纯真、容易满足、内心清澈。你有着难得的初心，能在复杂的世界中保持简单的快乐。',
+        advice: '保持纯真的同时，学会保护自己柔软的内心。不是所有人都值得你毫无保留的信任，适度的防备是对自己的温柔。'
+    },
+    hyacinth: {
+        id: 'hyacinth',
+        name: '风信子',
+        title: '热烈燃烧者',
+        icon: '💐',
+        traits: '热情洋溢 · 全情投入 · 生命力旺盛',
+        description: '生命对你来说是一团需要点燃的火。做任何事情都全力以赴，爱恨分明。内心有着强烈的情感，有时像火焰一样炽热。相信活着就要精彩，要让每一天都燃烧出生命的色彩。',
+        strengths: '热情真诚、行动力强、生命力旺盛。你的热情能够感染周围的人，让平淡的日子变得生动有趣。',
+        advice: '学会调节自己的热情，让它成为持久的温暖而非短暂的炽热。适度保留一些能量给自己，才能燃烧得更久。'
+    },
+    eucalyptus: {
+        id: 'eucalyptus',
+        name: '尤加利',
+        title: '清醒思考者',
+        icon: '🍃',
+        traits: '理性冷静 · 独立思考 · 内心清醒',
+        description: '你像尤加利的清香一样，让人清醒而平静。善于思考，有自己的判断。不随波逐流，在纷扰中保持内心的宁静。过去的经历对你来说弥足珍贵，它们塑造了今天清醒而睿智的你。',
+        strengths: '理性客观、善于反思、内心独立。你能在混乱中保持清醒，做出明智的判断和选择。',
+        advice: '偶尔放下理性的盔甲，让感性的柔软流淌出来。不是所有事情都需要分析和判断，有时跟着感觉走也是一种智慧。'
+    },
+    daisy: {
+        id: 'daisy',
+        name: '雏菊',
+        title: '隐秘守望者',
+        icon: '🌼',
+        traits: '安静内敛 · 深藏情感 · 默默守护',
+        description: '你像雏菊一样不起眼却有着坚韧的生命力。很多情感藏在心底不轻易表达。喜欢安静地陪伴，默默守护着重要的人。内心有着不为人知的深情，那是对所爱之人最真挚的祝福。',
+        strengths: '真诚可靠、感情深厚、耐得住寂寞。你的情感像深海一样，表面平静，内里深厚绵长。',
+        advice: '勇敢说出心中的爱，沉默有时会被误解。你的深情值得被看见，被珍惜。'
+    },
+    wisteria: {
+        id: 'wisteria',
+        name: '紫藤',
+        title: '深情执着者',
+        icon: '💜',
+        traits: '感性浪漫 · 深情专一 · 执着坚定',
+        description: '你像紫藤花瀑一样，一旦爱上就是倾尽所有的深情。对感情和理想有着执着的追求，愿意为之付出一切。内心细腻敏感，容易被美好的事物触动。你的爱像藤蔓一样，缠绵而深沉。',
+        strengths: '深情专一、感情丰富、有艺术气质。你有着诗人的灵魂，能感受到生命中最细腻的美。',
+        advice: '执着的另一面是放下，学会在适当的时候松开手。不是所有的深情都需要结果，有些爱，放手才是最好的结局。'
+    },
+    hydrangea: {
+        id: 'hydrangea',
+        name: '绣球',
+        title: '圆融调和者',
+        icon: '🌸',
+        traits: '温和包容 · 善解人意 · 追求和谐',
+        description: '你像绣球花一样由无数小花组成一个圆满的整体。善于调和关系，在人际中游刃有余。追求和谐，不喜欢冲突。内心丰富，能包容不同的声音，让所有人都感到被接纳。',
+        strengths: '包容性强、善解人意、人际关系好。你有着天然的亲和力，能让不同的人和谐相处。',
+        advice: '和谐不等于没有立场，勇敢表达你真实的声音。你的想法同样重要，不必总是为了和谐而隐藏自己。'
+    },
+    waterLily: {
+        id: 'waterLily',
+        name: '睡莲',
+        title: '静谧洞察者',
+        icon: '🪷',
+        traits: '淡泊宁静 · 智慧深邃 · 超然物外',
+        description: '你像睡莲一样静静绽放在水面，出淤泥而不染。有着超然的气质，对世俗纷争不感兴趣。内心清澈，能看透事物的本质。喜欢安静的环境和独处的时光，在寂静中找到内心的宁静。',
+        strengths: '洞察力强、内心平静、智慧超然。你有着超越年龄的智慧，能看到别人看不到的真相。',
+        advice: '偶尔也让自己沉浸于尘世的温暖中。超然不等于疏离，真正的智慧是在繁华与宁静之间自由穿梭。'
+    },
+    cactus: {
+        id: 'cactus',
+        name: '仙人掌',
+        title: '坚韧孤勇者',
+        icon: '🌵',
+        traits: '坚强独立 · 外刚内柔 · 勇敢无畏',
+        description: '你像仙人掌一样在荒漠中也能顽强生存。外表坚强，有着尖锐的棱角，但内心柔软。不畏惧困难的环境，在逆境中反而更有生命力。习惯了独立面对一切，却渴望有人能看穿你的坚强。',
+        strengths: '坚韧顽强、独立自主、逆境生长。你有着惊人的生存能力，越是艰难的环境，越能激发你的潜能。',
+        advice: '卸下一些防备，让温暖的人走进你的内心。坚强不代表必须独自承担一切，接受帮助也是一种勇气。'
+    }
+};
+
+const plantList = [
+    'sunflower', 'monstera', 'lavender', 'birdOfParadise',
+    'lilyOfValley', 'hyacinth', 'eucalyptus', 'daisy',
+    'wisteria', 'hydrangea', 'waterLily', 'cactus'
+];
+
+// ========== 应用逻辑 ==========
+let currentQuestion = 0;
+let answers = [];
+let scores = {
+    sunflower: 0,
+    monstera: 0,
+    lavender: 0,
+    birdOfParadise: 0,
+    lilyOfValley: 0,
+    hyacinth: 0,
+    eucalyptus: 0,
+    daisy: 0,
+    wisteria: 0,
+    hydrangea: 0,
+    waterLily: 0,
+    cactus: 0
+};
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function startTest() {
+    showPage('test');
+    loadQuestion(0);
+}
+
+function loadQuestion(index) {
+    const question = questions[index];
+
+    document.getElementById('currentQ').textContent = index + 1;
+    document.getElementById('progressFill').style.width = ((index + 1) / questions.length * 100) + '%';
+    document.getElementById('questionType').textContent = question.type;
+    document.getElementById('questionText').textContent = question.text;
+
+    const optionsContainer = document.getElementById('options');
+    optionsContainer.innerHTML = '';
+
+    const markers = ['A', 'B', 'C', 'D'];
+    question.options.forEach((option, i) => {
+        const optionEl = document.createElement('div');
+        optionEl.className = 'option';
+        if (answers[index] === i) {
+            optionEl.classList.add('selected');
+        }
+        optionEl.innerHTML = `
+            <span class="option-marker">${markers[i]}</span>
+            <span class="option-text">${option.text}</span>
+        `;
+        optionEl.onclick = () => selectOption(index, i);
+        optionsContainer.appendChild(optionEl);
+    });
+
+    document.getElementById('prevBtn').disabled = index === 0;
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (answers[index] !== undefined) {
+        if (index === questions.length - 1) {
+            nextBtn.textContent = '查看结果 →';
+        } else {
+            nextBtn.innerHTML = '下一题 <span>→</span>';
+        }
+        nextBtn.style.display = 'flex';
+    } else {
+        nextBtn.style.display = 'none';
+    }
+
+    currentQuestion = index;
+}
+
+function selectOption(questionIndex, optionIndex) {
+    if (answers[questionIndex] !== undefined) {
+        const oldOption = questions[questionIndex].options[answers[questionIndex]];
+        Object.keys(oldOption.scores).forEach(key => {
+            scores[key] -= oldOption.scores[key];
+        });
+    }
+
+    answers[questionIndex] = optionIndex;
+
+    const newOption = questions[questionIndex].options[optionIndex];
+    Object.keys(newOption.scores).forEach(key => {
+        scores[key] += newOption.scores[key];
+    });
+
+    document.querySelectorAll('.option').forEach((el, i) => {
+        el.classList.toggle('selected', i === optionIndex);
+    });
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (questionIndex === questions.length - 1) {
+        nextBtn.textContent = '查看结果 →';
+    } else {
+        nextBtn.innerHTML = '下一题 <span>→</span>';
+    }
+    nextBtn.style.display = 'flex';
+}
+
+function prevQuestion() {
+    if (currentQuestion > 0) {
+        loadQuestion(currentQuestion - 1);
+    }
+}
+
+function nextQuestion() {
+    if (answers[currentQuestion] === undefined) {
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+        loadQuestion(currentQuestion + 1);
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    let maxScore = 0;
+    let resultPlant = 'sunflower';
+
+    Object.keys(scores).forEach(key => {
+        if (scores[key] > maxScore) {
+            maxScore = scores[key];
+            resultPlant = key;
+        }
+    });
+
+    const plant = plants[resultPlant];
+
+    document.getElementById('resultIcon').textContent = plant.icon;
+    document.getElementById('resultTitle').textContent = `${plant.name}人格`;
+    document.getElementById('resultSubtitle').textContent = plant.title;
+    document.getElementById('resultTraits').textContent = plant.traits;
+    document.getElementById('resultDescription').textContent = plant.description;
+    document.getElementById('resultStrengths').textContent = plant.strengths;
+    document.getElementById('resultAdvice').textContent = plant.advice;
+
+    generatePlantsGrid(resultPlant);
+
+    showPage('result');
+}
+
+function generatePlantsGrid(activePlant) {
+    const grid = document.getElementById('plantsGrid');
+    grid.innerHTML = '';
+
+    plantList.forEach(plantId => {
+        const plant = plants[plantId];
+        const card = document.createElement('div');
+        card.className = 'plant-card' + (plantId === activePlant ? ' active' : '');
+        card.innerHTML = `
+            <div class="plant-card-icon">${plant.icon}</div>
+            <div class="plant-card-name">${plant.name}</div>
+            <div class="plant-card-title">${plant.title}</div>
+        `;
+        card.onclick = () => showPlantDetail(plantId);
+        grid.appendChild(card);
+    });
+}
+
+function showPlantDetail(plantId) {
+    const plant = plants[plantId];
+
+    document.getElementById('resultIcon').textContent = plant.icon;
+    document.getElementById('resultTitle').textContent = `${plant.name}人格`;
+    document.getElementById('resultSubtitle').textContent = plant.title;
+    document.getElementById('resultTraits').textContent = plant.traits;
+    document.getElementById('resultDescription').textContent = plant.description;
+    document.getElementById('resultStrengths').textContent = plant.strengths;
+    document.getElementById('resultAdvice').textContent = plant.advice;
+
+    document.querySelectorAll('.plant-card').forEach(card => {
+        card.classList.remove('active');
+    });
+    event.currentTarget.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartTest() {
+    currentQuestion = 0;
+    answers = [];
+    Object.keys(scores).forEach(key => {
+        scores[key] = 0;
+    });
+
+    showPage('home');
+}
+
+function shareResult() {
+    let maxScore = 0;
+    let resultPlant = 'sunflower';
+
+    Object.keys(scores).forEach(key => {
+        if (scores[key] > maxScore) {
+            maxScore = scores[key];
+            resultPlant = key;
+        }
+    });
+
+    const plant = plants[resultPlant];
+    const shareText = `我是${plant.name}人格「${plant.title}」！${plant.traits} 来测试看看你是什么植物人格吧！`;
+
+    if (navigator.share) {
+        navigator.share({
+            title: '植物人格测试',
+            text: shareText,
+            url: window.location.href
+        }).catch(() => {
+            copyToClipboard(shareText);
+        });
+    } else {
+        copyToClipboard(shareText);
+    }
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast('结果已复制到剪贴板，快去分享吧！');
+    }).catch(() => {
+        showToast('复制失败，请手动复制');
+    });
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'share-toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 2500);
+}
+    </script>
+</body>
+</html>
